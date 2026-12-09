@@ -11,6 +11,8 @@ They stay stable; any change will be announced here first.
 
 ## Unreleased
 
+- Mute shortcut: Ctrl+Alt+M turns sounds off or on from any app, even while muted; `bin/thock --toggle` does the same
+  (bind it as a desktop shortcut on Wayland, where the default privacy mode hides which letter was pressed).
 - Wayland support: key and mouse-button events come from thock-inputd, a small sandboxed system service
   (`helper/`), chosen automatically in a Wayland session. `install.sh` offers to set it up. X11 is unchanged.
 - MIT license for the code (sound packs keep their own licenses, see SOUNDS-LICENSES.md).

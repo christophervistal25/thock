@@ -122,5 +122,54 @@ class PackTests(unittest.TestCase):
         self.assertEqual(flags, {"own": True, "shared": False})
 
 
+class MuteHotkeyTests(unittest.TestCase):
+    CTRL, ALT, M = 29, 56, 50
+
+    def _engine(self, **over):
+        e, c = make_engine(**over)
+        hits = []
+        e.on_hotkey = lambda: hits.append(1)
+        return e, c, hits
+
+    def test_ctrl_alt_m_fires_once_and_m_is_silent(self):
+        e, c, hits = self._engine()
+        e.key_down(self.CTRL); e.key_down(self.ALT); e.key_down(self.M)
+        e.key_up(self.M); e.key_up(self.ALT); e.key_up(self.CTRL)
+        self.assertEqual(hits, [1])
+        self.assertEqual(len(e.mixer.plays), 4)        # Ctrl and Alt down/up only; M plays nothing
+
+    def test_auto_repeat_toggles_once(self):
+        e, c, hits = self._engine(repeat=True)
+        e.key_down(self.CTRL); e.key_down(self.ALT)
+        for _ in range(20):
+            e.key_down(self.M)
+        e.key_up(self.M)
+        self.assertEqual(hits, [1])
+
+    def test_works_while_muted(self):
+        e, c, hits = self._engine(enabled=False)
+        e.key_down(self.CTRL); e.key_down(self.ALT); e.key_down(self.M)
+        self.assertEqual(hits, [1])
+        self.assertEqual(e.mixer.plays, [])
+
+    def test_plain_m_and_ctrl_m_play_normally(self):
+        e, c, hits = self._engine()
+        e.key_down(self.M); e.key_up(self.M)
+        e.key_down(self.CTRL); e.key_down(self.M); e.key_up(self.M); e.key_up(self.CTRL)
+        self.assertEqual(hits, [])
+        self.assertEqual(len(e.mixer.plays), 6)
+
+    def test_m_after_modifiers_released_does_not_toggle(self):
+        e, c, hits = self._engine()
+        e.key_down(self.CTRL); e.key_down(self.ALT); e.key_up(self.ALT); e.key_up(self.CTRL)
+        e.key_down(self.M)
+        self.assertEqual(hits, [])
+
+    def test_right_side_modifiers_work(self):
+        e, c, hits = self._engine()
+        e.key_down(97); e.key_down(100); e.key_down(self.M)
+        self.assertEqual(hits, [1])
+
+
 if __name__ == "__main__":
     unittest.main()
