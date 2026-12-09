@@ -128,6 +128,7 @@ def run_app(argv):
             self.engine = Engine(self.cfg)
             self.engine.start()
             _log(f"audio ready (output latency {self.engine.mixer.output_latency*1000:.1f} ms)")
+            self.engine.on_hotkey = lambda: GLib.idle_add(self.toggle_sound)
             self.listener = make_listener(self.engine.key_down, self.engine.key_up, self.engine.button)
             self.listener.start()
             _log(f"listening for key and mouse events via {LABELS[backend()]}")
@@ -143,9 +144,17 @@ def run_app(argv):
             args = cmd.get_arguments()[1:]
             if "--quit" in args:
                 self.quit()
+            elif "--toggle" in args:
+                self.toggle_sound()
             elif "--settings" in args:
                 self.show_settings()
             return 0
+
+        def toggle_sound(self):
+            on = not self.cfg["enabled"]
+            self.cfg.set("enabled", on, source="hotkey")
+            _log("sounds on" if on else "sounds off")
+            return False
 
         def show_settings(self):
             if self.window is None:
@@ -179,6 +188,7 @@ def main():
     p = argparse.ArgumentParser(prog="thock", add_help=True)
     p.add_argument("--settings", action="store_true", help="open the settings window")
     p.add_argument("--quit", action="store_true", help="quit the running instance")
+    p.add_argument("--toggle", action="store_true", help="turn sounds on or off in the running instance (same as Ctrl+Alt+M)")
     p.add_argument("--self-test", action="store_true", help="play a left-to-right test sequence and exit")
     p.add_argument("--all-packs", action="store_true", help="with --self-test, play every pack")
     p.add_argument("--latency-test", action="store_true", help="measure key -> sound latency with XTest")
@@ -192,5 +202,5 @@ def main():
             _log("--latency-test needs X11 (XTest); it is not available on Wayland")
             return 1
         return latency_test(args)
-    fw = [a for a in ("--settings", "--quit") if getattr(args, a[2:])]
+    fw = [a for a in ("--settings", "--quit", "--toggle") if getattr(args, a[2:])]
     return run_app(fw)

@@ -13,6 +13,11 @@ REPEAT_GAIN = 0.85          # repeats a little softer than the first press
 REPEAT_MIN_INTERVAL = 0.025  # never more than 40 repeat sounds per second per key
 MOUSE_PITCH = {1: 1.0, 2: 0.93, 3: 1.07}
 
+# Mute shortcut: Ctrl+Alt+M (evdev codes). Checked here because the engine already sees every key.
+CTRL_KEYS = frozenset({29, 97})
+ALT_KEYS = frozenset({56, 100})
+HOTKEY_KEY = 50   # M
+
 
 class Engine:
     def __init__(self, config):
@@ -22,6 +27,9 @@ class Engine:
         self.pack = None
         self._held = {}            # keycode -> [down sample, release sample, last sound time] (cleared on release)
         self._held_buttons = set()
+        self._mods = set()          # Ctrl/Alt keys currently down (for the mute shortcut only)
+        self._hotkey_down = False   # M of Ctrl+Alt+M is held: ignore its auto-repeat and release
+        self.on_hotkey = None       # called (on the listener thread) when Ctrl+Alt+M is pressed
         self._lock = threading.Lock()
         self._loading = threading.Lock()
         self.load_pack(self.cfg["pack"], self.cfg["tone"], sync=True)
@@ -69,6 +77,8 @@ class Engine:
         return x if self.cfg["spatial"] else 0.5
 
     def key_down(self, code):
+        if self._hotkey(code):
+            return
         if not self.cfg["enabled"] or self.pack is None:
             return
         now = time.monotonic()
@@ -89,7 +99,27 @@ class Engine:
             d, g = self._vary(down, gain)
             self.mixer.play(d, g, self._pan(key_x(code)))
 
+    def _hotkey(self, code):
+        """True when this press belongs to the mute shortcut and must stay silent. Runs even while muted."""
+        if code in CTRL_KEYS or code in ALT_KEYS:
+            self._mods.add(code)
+            return False
+        if code != HOTKEY_KEY:
+            return False
+        if self._hotkey_down:
+            return True                       # auto-repeat of the held shortcut: toggle once only
+        if self._mods & CTRL_KEYS and self._mods & ALT_KEYS:
+            self._hotkey_down = True
+            if self.on_hotkey:
+                self.on_hotkey()
+            return True
+        return False
+
     def key_up(self, code):
+        self._mods.discard(code)
+        if code == HOTKEY_KEY and self._hotkey_down:
+            self._hotkey_down = False
+            return
         with self._lock:
             held = self._held.pop(code, None)
         up = held[1] if held else None

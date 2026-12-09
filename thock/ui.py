@@ -126,7 +126,7 @@ class Tray:
 
     def _build(self):
         m = Gtk.Menu()
-        self.mi_enabled = self._check(m, "Sounds On", "enabled")
+        self.mi_enabled = self._check(m, "Sounds On   (Ctrl+Alt+M)", "enabled")
         m.append(Gtk.SeparatorMenuItem())
         self.packs = list_packs()
         self.top_pack, self.r_pack = self._radio_sub(m, "Sound Pack", [(p["name"], p["id"]) for p in self.packs], "pack")
@@ -309,7 +309,7 @@ class SettingsWindow(Gtk.ApplicationWindow):
         self.sub = _label("", "app-sub")
         t.pack_start(self.sub, False, False, 0)
         h.pack_start(t, True, True, 0)
-        self.sw_enabled = Gtk.Switch(valign=Gtk.Align.CENTER, tooltip_text="Turn all sounds on or off")
+        self.sw_enabled = Gtk.Switch(valign=Gtk.Align.CENTER, tooltip_text="Turn all sounds on or off (Ctrl+Alt+M)")
         self.sw_enabled.connect("notify::active", lambda w, p: self._set("enabled", w.get_active()))
         h.pack_end(self.sw_enabled, False, False, 0)
         return h

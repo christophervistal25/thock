@@ -140,6 +140,7 @@ cd ~/thock &amp;&amp; ./install.sh</pre>
 <p>X11 works out of the box. Wayland doesn't let apps hear system-wide key presses, so there Thock uses <b>thock-inputd</b>, a small system service that reads key and mouse-button events from <code>/dev/input</code> and passes them to your session only. <code>install.sh</code> offers to set it up when it sees a Wayland session (needs sudo once). You can also run it yourself from the git version:</p>
 <pre>helper/install-inputd.sh              # install or update
 helper/install-inputd.sh --uninstall  # remove it again</pre>
+<p>The <b>Ctrl+Alt+M</b> mute shortcut needs the exact key, so in the default Wayland mode bind <code>bin/thock --toggle</code> to a keyboard shortcut in your desktop settings instead.</p>
 <ul>
   <li>It runs as its own system user with no root rights, no network and a read-only view of the system.</li>
   <li>Only your user can connect, and nothing is sent while your screen is locked.</li>
@@ -161,7 +162,7 @@ helper/install-inputd.sh --uninstall  # remove it again</pre>
   <tr><td>Open settings</td><td>App menu: <b>Thock</b>, tray icon: <b>Settings...</b>, or <code>bin/thock --settings</code></td></tr>
   <tr><td>Start</td><td><code>bin/thock</code> (also starts at login)</td></tr>
   <tr><td>Quit</td><td>Tray: <b>Quit Thock</b>, or <code>bin/thock --quit</code></td></tr>
-  <tr><td>Pause sounds</td><td>Tray: uncheck <b>Sounds On</b>, or the switch at the top of the settings window</td></tr>
+  <tr><td>Pause sounds</td><td>Press <b>Ctrl+Alt+M</b> (press again to turn them back on), uncheck <b>Sounds On</b> in the tray, use the switch at the top of the settings window, or run <code>bin/thock --toggle</code></td></tr>
   <tr><td>Test the sound</td><td><code>bin/thock --self-test</code> (current pack) or <code>bin/thock --self-test --all-packs</code></td></tr>
   <tr><td>Measure latency</td><td><code>bin/thock --latency-test</code></td></tr>
   <tr><td>Settings file</td><td><code>~/.config/thock/config.json</code> (preferences only)</td></tr>
@@ -269,6 +270,7 @@ cd ~ &amp;&amp; rm -rf ~/thock      # the app itself</pre>
   <li><b>Spatial audio</b>: left-hand keys on the left speaker, right-hand keys on the right.</li>
   <li><b>Mouse clicks</b> for the left, right and middle buttons (optional).</li>
   <li><b>Sound on key repeat</b> (optional).</li>
+  <li><b>Mute shortcut</b>: <b>Ctrl+Alt+M</b> turns all sounds off or back on, from any app.</li>
   <li><b>Natural variation</b>: tiny pitch and volume changes so repeated keys don't sound robotic.</li>
   <li><b>Tray menu and settings window</b> that follow your light or dark theme. Starts at login if you want it to.</li>
   <li><b>About 15 ms</b> from key press to sound.</li>

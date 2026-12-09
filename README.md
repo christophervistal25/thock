@@ -22,6 +22,7 @@ cd ~ && wget -qO- https://github.com/christophervistal25/thock/releases/latest/d
 ```
 
 Start it from the app menu or with `bin/thock`. Open settings from the tray icon or with `bin/thock --settings`.
+Mute or unmute any time with **Ctrl+Alt+M** (or `bin/thock --toggle`).
 
 ## Wayland
 
