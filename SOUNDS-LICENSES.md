@@ -100,4 +100,6 @@ Thocky, Rainy 75 and Lubed Tactile are built by `tools/build_calm_packs.py`, whi
 ## Custom Board (`packs/custom-board`) — added 2026-12-21
 - "Custom Mechanical Keyboard" by tofu_delivery, https://freesound.org/people/tofu_delivery/sounds/588650/ — **CC0 1.0**
   (recorded with an AT2035 condenser microphone; one keystroke and its release, the most typical of 8 sliced from the typing
-  recording with light noise reduction, so every key sounds the same; space/enter/backspace are lower-pitched copies of it). Mouse clicks are the shared default ones.
+  recording with light noise reduction, so every key sounds the same; space/enter/backspace are lower-pitched copies of it).
+  The keystroke is EQ-matched to the Coding Relax pack (1/3-octave spectral match), its decay tightened to match, and the
+  release set 10.7 dB below the press, so it feels like Coding Relax. Mouse clicks are the shared default ones.
