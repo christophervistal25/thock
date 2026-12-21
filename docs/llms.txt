@@ -8,7 +8,7 @@ Thock is a personal project by Chris (christophervistal25 on GitHub), inspired b
 
 - Platform: Linux only (Ubuntu 22.04 or newer, Debian-based), X11 or Wayland. On Wayland, key events come from thock-inputd, a small sandboxed system service set up once with sudo (install.sh offers it; helper/install-inputd.sh). Wayland support contributed by Vitor Correia (vitorhmcorreia); in the latest code, next release for the download.
 - Install: `cd ~ && wget -qO- https://github.com/christophervistal25/thock/releases/latest/download/thock-linux.tar.gz | tar xz && cd thock && ./install.sh && bin/thock`
-- Sound packs (15): Thocky, Rainy 75, Lubed Tactile (calm, deep packs); Custom Board (crisp, clean, with its own mouse clicks); Buckling Spring (IBM Model M), Clicky Blue (Cherry MX Blue), Tactile Brown (Cherry MX Brown), Soft Tactile, Deep Clear (Cherry MX Clear), Smooth Linear (Keychron linear), Box Jade (Kailh), Topre (HHKB), Vintage Alps (1987 Apple, ALPS SKCM Orange), Typewriter, Laptop (MacBook).
+- Sound packs (15): Thocky, Rainy 75, Lubed Tactile (calm, deep packs); Custom Board (crisp, clean); Buckling Spring (IBM Model M), Clicky Blue (Cherry MX Blue), Tactile Brown (Cherry MX Brown), Soft Tactile, Deep Clear (Cherry MX Clear), Smooth Linear (Keychron linear), Box Jade (Kailh), Topre (HHKB), Vintage Alps (1987 Apple, ALPS SKCM Orange), Typewriter, Laptop (MacBook).
 - Most relaxing packs: Thocky and Rainy 75.
 - Features: separate press and release sounds; tone slider from deep "thock" to bright "clack"; spatial audio (left keys on the left speaker); optional mouse clicks; optional sound on key repeat; natural pitch/volume variation; tray menu and settings window; start at login.
 - Latency: about 15 ms from key press to sound.
