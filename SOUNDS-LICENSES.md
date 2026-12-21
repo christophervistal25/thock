@@ -98,10 +98,6 @@ Thocky, Rainy 75 and Lubed Tactile are built by `tools/build_calm_packs.py`, whi
   these sounds and want them removed, open an issue and the pack will be taken down.
 
 ## Custom Board (`packs/custom-board`) — added 2026-12-21
-- Keys: "Custom Mechanical Keyboard" by tofu_delivery, https://freesound.org/people/tofu_delivery/sounds/588650/ — **CC0 1.0**
+- "Custom Mechanical Keyboard" by tofu_delivery, https://freesound.org/people/tofu_delivery/sounds/588650/ — **CC0 1.0**
   (recorded with an AT2035 condenser microphone; 8 keystrokes sliced from the typing recording with light noise reduction,
-  each with its release; space/enter/backspace are lower-pitched copies).
-- Mouse clicks: "a mouse soundpack that uses literally G pro red switches from gateron" by Zen Zen, Mechvibes library,
-  https://mechvibes.com/sound-packs/a-mouse-soundpack-that-uses-literally-g-pro-red-switches-from-gateron — **CC BY 4.0**
-  (https://creativecommons.org/licenses/by/4.0/). Attribution: by Zen Zen (Mechvibes library), licensed CC BY 4.0;
-  the left-click recording was split into press and release and level-matched.
+  each with its release; space/enter/backspace are lower-pitched copies). Mouse clicks are the shared default ones.
